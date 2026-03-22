@@ -21,9 +21,9 @@ class ExpensesListItem extends StatelessWidget {
                 Spacer(),
                 Row(
                   children: [
-                    Icon(Icons.alarm),
+                    Icon(categotyIcon[expenseModel.categoty]),
                     SizedBox(width: 8),
-                    Text(expenseModel.date.toString()),
+                    Text(expenseModel.formattedData),
                   ],
                 ),
               ],
