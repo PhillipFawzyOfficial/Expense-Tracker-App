@@ -1,6 +1,9 @@
+import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
 const uuid = Uuid();
+
+final format = DateFormat.yMd();
 
 enum Categoty { food, travel, leisure, work }
 
