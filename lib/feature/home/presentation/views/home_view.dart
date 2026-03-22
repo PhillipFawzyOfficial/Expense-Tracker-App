@@ -1,4 +1,5 @@
 import 'package:expense_tracker_app/feature/home/presentation/views/widgets/home_view_body.dart';
+import 'package:expense_tracker_app/feature/home/presentation/views/widgets/new_expense.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatelessWidget {
@@ -9,7 +10,19 @@ class HomeView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Expenses Tracker'),
-        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.add))],
+        actions: [
+          IconButton(
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                builder: (context) {
+                  return NewExpense();
+                },
+              );
+            },
+            icon: Icon(Icons.add),
+          ),
+        ],
       ),
       body: HomeViewBody(),
     );
