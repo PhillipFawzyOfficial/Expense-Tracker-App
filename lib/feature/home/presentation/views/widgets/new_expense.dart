@@ -1,3 +1,4 @@
+import 'package:expense_tracker_app/feature/home/presentation/models/expense_model.dart';
 import 'package:flutter/material.dart';
 
 class NewExpense extends StatefulWidget {
@@ -10,12 +11,20 @@ class NewExpense extends StatefulWidget {
 class _NewExpenseState extends State<NewExpense> {
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
+  DateTime? _dateSelected;
 
-  void _presendDatePicker() {
+  void _presendDatePicker() async {
     final now = DateTime.now();
     final firstDate = DateTime(now.year - 1, now.month, now.day);
     final lastDate = now;
-    showDatePicker(context: context, firstDate: firstDate, lastDate: lastDate);
+    final datePicker = await showDatePicker(
+      context: context,
+      firstDate: firstDate,
+      lastDate: lastDate,
+    );
+    setState(() {
+      _dateSelected = datePicker;
+    });
   }
 
   @override
@@ -55,7 +64,11 @@ class _NewExpenseState extends State<NewExpense> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text('Select Data'),
+                  Text(
+                    _dateSelected == null
+                        ? 'Date No Selected'
+                        : format.format(_dateSelected!),
+                  ),
                   IconButton(
                     onPressed: _presendDatePicker,
                     icon: Icon(Icons.calendar_month),
