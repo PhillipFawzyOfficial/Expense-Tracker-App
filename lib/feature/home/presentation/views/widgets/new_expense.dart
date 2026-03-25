@@ -12,6 +12,7 @@ class _NewExpenseState extends State<NewExpense> {
   final _titleController = TextEditingController();
   final _amountController = TextEditingController();
   DateTime? _dateSelected;
+  Categoty? _categotySelected = Categoty.leisure;
 
   void _presendDatePicker() async {
     final now = DateTime.now();
@@ -77,8 +78,28 @@ class _NewExpenseState extends State<NewExpense> {
               ),
             ],
           ),
+          SizedBox(height: 16),
           Row(
             children: [
+              DropdownButton(
+                value: _categotySelected,
+                items:
+                    Categoty.values.map((categoty) {
+                      return DropdownMenuItem(
+                        value: categoty,
+                        child: Text(categoty.name.toUpperCase()),
+                      );
+                    }).toList(),
+                onChanged: (value) {
+                  if (_categotySelected == null) {
+                    return;
+                  }
+                  setState(() {
+                    _categotySelected = value;
+                  });
+                },
+              ),
+              Spacer(),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
