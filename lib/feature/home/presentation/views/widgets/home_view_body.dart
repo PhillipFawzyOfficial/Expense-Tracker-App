@@ -3,27 +3,22 @@ import 'package:expense_tracker_app/feature/home/presentation/views/widgets/expe
 import 'package:flutter/material.dart';
 
 class HomeViewBody extends StatefulWidget {
-  const HomeViewBody({super.key});
+  const HomeViewBody({super.key, required this.registeredEpenses});
+
+  final List<ExpenseModel> registeredEpenses;
 
   @override
   State<HomeViewBody> createState() => _HomeViewBodyState();
 }
 
 class _HomeViewBodyState extends State<HomeViewBody> {
-  final List<ExpenseModel> _registeredEpenses = [
-    ExpenseModel(
-      title: 'Flutter',
-      amount: 19.99,
-      date: DateTime.now(),
-      categoty: Categoty.work,
-    ),
-    ExpenseModel(
-      title: 'Cinema',
-      amount: 15,
-      date: DateTime.now(),
-      categoty: Categoty.leisure,
-    ),
-  ];
+  late List<ExpenseModel> _registeredEpenses;
+
+  @override
+  void initState() {
+    super.initState();
+    _registeredEpenses = widget.registeredEpenses;
+  }
 
   @override
   Widget build(BuildContext context) {

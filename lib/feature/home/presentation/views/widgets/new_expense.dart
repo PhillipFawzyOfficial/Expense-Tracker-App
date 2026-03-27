@@ -2,7 +2,9 @@ import 'package:expense_tracker_app/feature/home/presentation/models/expense_mod
 import 'package:flutter/material.dart';
 
 class NewExpense extends StatefulWidget {
-  const NewExpense({super.key});
+  const NewExpense({super.key, required this.addNewExpenses});
+
+  final Function(ExpenseModel expenseModel) addNewExpenses;
 
   @override
   State<NewExpense> createState() => _NewExpenseState();
@@ -53,6 +55,16 @@ class _NewExpenseState extends State<NewExpense> {
           );
         },
       );
+    } else {
+      widget.addNewExpenses(
+        ExpenseModel(
+          title: _titleController.text,
+          amount: enteredAmount,
+          date: _dateSelected!,
+          categoty: _categotySelected!,
+        ),
+      );
+      Navigator.pop(context);
     }
   }
 
