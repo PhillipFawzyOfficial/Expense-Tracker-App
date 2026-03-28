@@ -6,13 +6,13 @@ const uuid = Uuid();
 
 final format = DateFormat.yMd();
 
-enum Categoty { food, travel, leisure, work }
+enum Category { food, travel, leisure, work }
 
 final categotyIcon = {
-  Categoty.food: Icons.lunch_dining,
-  Categoty.travel: Icons.flight_takeoff,
-  Categoty.leisure: Icons.movie,
-  Categoty.work: Icons.work,
+  Category.food: Icons.lunch_dining,
+  Category.travel: Icons.flight_takeoff,
+  Category.leisure: Icons.movie,
+  Category.work: Icons.work,
 };
 
 class ExpenseModel {
@@ -20,16 +20,37 @@ class ExpenseModel {
   final String title;
   final double amount;
   final DateTime date;
-  final Categoty categoty;
+  final Category category;
 
   ExpenseModel({
     required this.title,
     required this.amount,
     required this.date,
-    required this.categoty,
+    required this.category,
   }) : id = uuid.v4();
 
   String get formattedData {
     return format.format(date);
+  }
+}
+
+class ExpenseBucket {
+  const ExpenseBucket({required this.category, required this.expenses});
+
+  ExpenseBucket.forCategory(List<ExpenseModel> allExpenses, this.category)
+    : expenses =
+          allExpenses.where((expense) => expense.category == category).toList();
+
+  final Category category;
+  final List<ExpenseModel> expenses;
+
+  double get totalExpenses {
+    double sum = 0;
+
+    for (final expense in expenses) {
+      sum += expense.amount;
+    }
+
+    return sum;
   }
 }

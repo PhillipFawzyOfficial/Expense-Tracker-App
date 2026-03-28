@@ -16,13 +16,13 @@ class _HomeViewState extends State<HomeView> {
       title: 'Flutter',
       amount: 19.99,
       date: DateTime.now(),
-      categoty: Categoty.work,
+      category: Category.work,
     ),
     ExpenseModel(
       title: 'Cinema',
       amount: 15,
       date: DateTime.now(),
-      categoty: Categoty.leisure,
+      category: Category.leisure,
     ),
   ];
 
