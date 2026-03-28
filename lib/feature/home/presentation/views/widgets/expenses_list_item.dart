@@ -13,7 +13,10 @@ class ExpensesListItem extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Column(
           children: [
-            Text(expenseModel.title),
+            Text(
+              expenseModel.title,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             SizedBox(height: 4),
             Row(
               children: [

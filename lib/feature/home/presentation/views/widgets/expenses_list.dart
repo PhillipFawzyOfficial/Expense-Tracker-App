@@ -21,6 +21,11 @@ class ExpensesList extends StatelessWidget {
             onDismissed: (direction) {
               onRemoveExpense(expenseModel[index]);
             },
+            background: Container(
+              color: Theme.of(
+                context,
+              ).colorScheme.error.withValues(alpha: 0.75),
+            ),
             key: ValueKey(expenseModel[index]),
             child: ExpensesListItem(expenseModel[index]),
           ),

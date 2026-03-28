@@ -10,7 +10,7 @@ enum Categoty { food, travel, leisure, work }
 
 final categotyIcon = {
   Categoty.food: Icons.lunch_dining,
-  Categoty.travel: Icons.flight,
+  Categoty.travel: Icons.flight_takeoff,
   Categoty.leisure: Icons.movie,
   Categoty.work: Icons.work,
 };
