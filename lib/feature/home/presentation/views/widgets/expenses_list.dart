@@ -3,15 +3,27 @@ import 'package:expense_tracker_app/feature/home/presentation/views/widgets/expe
 import 'package:flutter/material.dart';
 
 class ExpensesList extends StatelessWidget {
-  const ExpensesList({super.key, required this.expenseModel});
+  const ExpensesList({
+    super.key,
+    required this.expenseModel,
+    required this.onRemoveExpense,
+  });
 
   final List<ExpenseModel> expenseModel;
+  final void Function(ExpenseModel expenseModel) onRemoveExpense;
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: expenseModel.length,
-      itemBuilder: (context, index) => ExpensesListItem(expenseModel[index]),
+      itemBuilder:
+          (context, index) => Dismissible(
+            onDismissed: (direction) {
+              onRemoveExpense(expenseModel[index]);
+            },
+            key: ValueKey(expenseModel[index]),
+            child: ExpensesListItem(expenseModel[index]),
+          ),
     );
   }
 }

@@ -3,9 +3,14 @@ import 'package:expense_tracker_app/feature/home/presentation/views/widgets/expe
 import 'package:flutter/material.dart';
 
 class HomeViewBody extends StatefulWidget {
-  const HomeViewBody({super.key, required this.registeredEpenses});
+  const HomeViewBody({
+    super.key,
+    required this.registeredEpenses,
+    required this.removeExpense,
+  });
 
   final List<ExpenseModel> registeredEpenses;
+  final Function(ExpenseModel expenseModel) removeExpense;
 
   @override
   State<HomeViewBody> createState() => _HomeViewBodyState();
@@ -17,6 +22,7 @@ class _HomeViewBodyState extends State<HomeViewBody> {
   @override
   void initState() {
     super.initState();
+
     _registeredEpenses = widget.registeredEpenses;
   }
 
@@ -24,7 +30,12 @@ class _HomeViewBodyState extends State<HomeViewBody> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Expanded(child: ExpensesList(expenseModel: _registeredEpenses)),
+        Expanded(
+          child: ExpensesList(
+            onRemoveExpense: widget.removeExpense,
+            expenseModel: _registeredEpenses,
+          ),
+        ),
       ],
     );
   }

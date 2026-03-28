@@ -32,6 +32,12 @@ class _HomeViewState extends State<HomeView> {
     });
   }
 
+  void removeExpenses(ExpenseModel expenseModel) {
+    setState(() {
+      _registeredExpenses.remove(expenseModel);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,6 +47,7 @@ class _HomeViewState extends State<HomeView> {
           IconButton(
             onPressed: () {
               showModalBottomSheet(
+                isScrollControlled: true,
                 context: context,
                 builder: (context) {
                   return NewExpense(addNewExpenses: addExpenses);
@@ -51,7 +58,10 @@ class _HomeViewState extends State<HomeView> {
           ),
         ],
       ),
-      body: HomeViewBody(registeredEpenses: _registeredExpenses),
+      body: HomeViewBody(
+        removeExpense: removeExpenses,
+        registeredEpenses: _registeredExpenses,
+      ),
     );
   }
 }
