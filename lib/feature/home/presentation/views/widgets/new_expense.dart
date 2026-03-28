@@ -22,6 +22,7 @@ class _NewExpenseState extends State<NewExpense> {
     final lastDate = now;
     final datePicker = await showDatePicker(
       context: context,
+      initialDate: now,
       firstDate: firstDate,
       lastDate: lastDate,
     );

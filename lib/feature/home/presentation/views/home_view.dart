@@ -33,13 +33,40 @@ class _HomeViewState extends State<HomeView> {
   }
 
   void removeExpenses(ExpenseModel expenseModel) {
+    final expensesIndex = _registeredExpenses.indexOf(expenseModel);
     setState(() {
       _registeredExpenses.remove(expenseModel);
     });
+    ScaffoldMessenger.of(context).clearSnackBars();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: Duration(seconds: 3),
+        content: Text('Expenses Deleted'),
+        action: SnackBarAction(
+          label: 'Undo',
+          onPressed: () {
+            setState(() {
+              _registeredExpenses.insert(expensesIndex, expenseModel);
+            });
+          },
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    Widget mainContent = Center(
+      child: Text('No expenses found. Start adding some!'),
+    );
+
+    if (_registeredExpenses.isNotEmpty) {
+      mainContent = HomeViewBody(
+        removeExpense: removeExpenses,
+        registeredEpenses: _registeredExpenses,
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Expenses Tracker'),
@@ -58,10 +85,7 @@ class _HomeViewState extends State<HomeView> {
           ),
         ],
       ),
-      body: HomeViewBody(
-        removeExpense: removeExpenses,
-        registeredEpenses: _registeredExpenses,
-      ),
+      body: mainContent,
     );
   }
 }
