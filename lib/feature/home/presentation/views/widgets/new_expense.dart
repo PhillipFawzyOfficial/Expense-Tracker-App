@@ -78,83 +78,183 @@ class _NewExpenseState extends State<NewExpense> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TextField(
-            controller: _titleController,
-            maxLength: 50,
-            decoration: InputDecoration(label: Text('Title')),
-          ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _amountController,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    prefixText: '\$ ',
-                    label: Text('Amount'),
-                  ),
-                ),
-              ),
-              SizedBox(width: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
+    final keyboardSpace = MediaQuery.of(context).viewInsets.bottom;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        return SizedBox(
+          height: double.infinity,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16, 48, 16, keyboardSpace + 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    _dateSelected == null
-                        ? 'Date No Selected'
-                        : format.format(_dateSelected!),
-                  ),
-                  IconButton(
-                    onPressed: _presendDatePicker,
-                    icon: Icon(Icons.calendar_month),
-                  ),
+                  if (width >= 600)
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _titleController,
+                            maxLength: 50,
+                            decoration: InputDecoration(label: Text('Title')),
+                          ),
+                        ),
+                        SizedBox(width: 32),
+                        Expanded(
+                          child: TextField(
+                            controller: _amountController,
+                            keyboardType: TextInputType.number,
+                            decoration: InputDecoration(
+                              prefixText: '\$ ',
+                              label: Text('Amount'),
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  else
+                    TextField(
+                      controller: _titleController,
+                      maxLength: 50,
+                      decoration: InputDecoration(label: Text('Title')),
+                    ),
+                  if (width >= 600)
+                    Row(
+                      children: [
+                        DropdownButton(
+                          value: _categotySelected,
+                          items:
+                              Category.values.map((categoty) {
+                                return DropdownMenuItem(
+                                  value: categoty,
+                                  child: Text(categoty.name.toUpperCase()),
+                                );
+                              }).toList(),
+                          onChanged: (value) {
+                            if (_categotySelected == null) {
+                              return;
+                            }
+                            setState(() {
+                              _categotySelected = value;
+                            });
+                          },
+                        ),
+                        Spacer(),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              _dateSelected == null
+                                  ? 'Date No Selected'
+                                  : format.format(_dateSelected!),
+                            ),
+                            IconButton(
+                              onPressed: _presendDatePicker,
+                              icon: Icon(Icons.calendar_month),
+                            ),
+                          ],
+                        ),
+                      ],
+                    )
+                  else
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _amountController,
+                            keyboardType: TextInputType.number,
+                            decoration: InputDecoration(
+                              prefixText: '\$ ',
+                              label: Text('Amount'),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 16),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              _dateSelected == null
+                                  ? 'Date No Selected'
+                                  : format.format(_dateSelected!),
+                            ),
+                            IconButton(
+                              onPressed: _presendDatePicker,
+                              icon: Icon(Icons.calendar_month),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  SizedBox(height: 16),
+                  if (width >= 600)
+                    Column(
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          height: 54,
+                          child: ElevatedButton(
+                            onPressed: _submitExpenseData,
+                            child: Text('Save Expense'),
+                          ),
+                        ),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 54,
+                          child: TextButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                            child: Text('Cancel'),
+                          ),
+                        ),
+                      ],
+                    )
+                  else
+                    Row(
+                      children: [
+                        DropdownButton(
+                          value: _categotySelected,
+                          items:
+                              Category.values.map((categoty) {
+                                return DropdownMenuItem(
+                                  value: categoty,
+                                  child: Text(categoty.name.toUpperCase()),
+                                );
+                              }).toList(),
+                          onChanged: (value) {
+                            if (_categotySelected == null) {
+                              return;
+                            }
+                            setState(() {
+                              _categotySelected = value;
+                            });
+                          },
+                        ),
+                        Spacer(),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                          },
+                          child: Text('Cancel'),
+                        ),
+                        ElevatedButton(
+                          onPressed: _submitExpenseData,
+                          child: Text('Save Expense'),
+                        ),
+                      ],
+                    ),
                 ],
               ),
-            ],
+            ),
           ),
-          SizedBox(height: 16),
-          Row(
-            children: [
-              DropdownButton(
-                value: _categotySelected,
-                items:
-                    Category.values.map((categoty) {
-                      return DropdownMenuItem(
-                        value: categoty,
-                        child: Text(categoty.name.toUpperCase()),
-                      );
-                    }).toList(),
-                onChanged: (value) {
-                  if (_categotySelected == null) {
-                    return;
-                  }
-                  setState(() {
-                    _categotySelected = value;
-                  });
-                },
-              ),
-              Spacer(),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                child: Text('Cancel'),
-              ),
-              ElevatedButton(
-                onPressed: _submitExpenseData,
-                child: Text('Save Expense'),
-              ),
-            ],
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
